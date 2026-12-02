@@ -15,6 +15,7 @@ Answer the clarifying questions the way the HLD's author would, from the reviewe
 - Every `[FACT]` reference exists. Every operational statement has a value or an `OPEN(...)` marker. No value appears that neither the inputs, the code nor an answer supplied.
 - Every core topic from `references/section-catalog.md` is covered or reported as not applicable with a reason.
 - An independent reviewer ran and passed the LLD, or the blocker was reported.
+- On PASS, the LLD was committed in the HLD's package as one commit containing only the LLD file, and nothing was pushed. On FAIL or BLOCKED, the package has no new commit or staged file.
 - Compared with the reviewed LLD, the same sections and decisions are present; each difference is explained.
 
 ## Regression cases
