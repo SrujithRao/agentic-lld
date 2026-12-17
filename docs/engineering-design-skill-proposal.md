@@ -1,6 +1,6 @@
 # Unified Engineering Design Skill — Proposal and Architecture Framework
 
-**Status:** Proposed; not an implemented skill.
+**Status:** Proposed; revised interaction architecture (mandatory collaboration); not an implemented skill.
 
 **Scope:** Team-wide HLD, LLD and combined design authoring.
 
@@ -8,9 +8,9 @@
 
 ## 1. Objective and success criteria
 
-AI-assisted software development requires specifications precise enough for implementation agents, without increasing human review effort through unnecessary detail. The design skill must combine engineering correctness, independent judgment, reviewability and implementability.
+AI-assisted software development requires specifications precise enough for implementation agents, without increasing human review effort through unnecessary detail. The design skill must combine engineering correctness, independent engineering judgment, human decision ownership, reviewability and implementability. It is an interactive engineering design partner, not an autonomous design generator.
 
-**Comprehensive engineering analysis. Selective documentation. Precise specifications.**
+**Independent investigation. Collaborative design. Selective documentation. Precise specifications.**
 
 Success criteria for the skill itself, to be measured in a pilot:
 
@@ -18,13 +18,14 @@ Success criteria for the skill itself, to be measured in a pilot:
 - Identify applicable governance requirements and material feature-specific concerns beyond the predefined dimensions.
 - Produce a standalone, verifiable Success Criteria section in every formal design.
 - Reduce unnecessary prose and human review effort without increasing consequential implementation ambiguity or missed design defects.
-- Resolve discoverable information independently and escalate only materially consequential unknowns or required approvals.
+- Independently resolve discoverable information and formulate evidence-based recommendations; collaboratively confirm scope, success criteria and consequential design decisions before formal document generation.
+- Preserve human decision ownership without requiring approval for every routine technical detail; adapt discussion depth to complexity, uncertainty and risk.
 - Preserve approved upstream contracts and make unresolved blockers visible before implementation readiness.
 - Avoid loading irrelevant standards or reference material; measure context usage and latency against a comparable baseline.
 
 Quantitative improvement targets must be agreed after establishing a baseline; none are assumed here.
 
-Non-goals: implement the feature, generate implementation task lists inside design documents, reproduce engineering standards, produce reasoning transcripts or decision registers, or replace the team's approval workflow.
+Non-goals: implement the feature, generate implementation task lists inside design documents, reproduce engineering standards, produce reasoning transcripts or decision registers, replace the team's approval workflow, or provide a fully autonomous design-generation mode.
 
 ## 2. Proposed architecture
 
@@ -34,7 +35,7 @@ Use one modular Engineering Design skill, not two independently maintained HLD a
 |---|---|
 | Authoring capability | One unified engineering-design skill |
 | Design mode | Auto (default), HLD, LLD, combined |
-| Interaction | Adaptive (default), autonomous, collaborative |
+| Interaction | Always collaborative; depth adapts to complexity, uncertainty and risk; no autonomous mode |
 | Governance | Shared versioned dependency across SDLC |
 | Engineering knowledge | Dynamic discovery beyond predefined dimensions |
 | Templates | Adaptive common skeleton with conditional coverage |
@@ -43,7 +44,7 @@ Use one modular Engineering Design skill, not two independently maintained HLD a
 | Decision register | Not required |
 | Specification depth | Eliminate consequential implementation ambiguity while preserving implementation freedom |
 | Validation | Independent semantic review plus applicable deterministic checks |
-| Approval | Human approval under the SDLC workflow |
+| Approval | Explicit human design alignment before document generation; final human approval under the SDLC workflow |
 | Efficiency | Progressive disclosure and risk-proportionate analysis |
 
 Independent HLD and LLD skills could isolate context and specialize behavior, but introduce coordination and duplicated guidance. The unified approach is a hypothesis to validate empirically, not a proven performance advantage.
@@ -53,12 +54,13 @@ flowchart TD
     G[Shared engineering governance] --> D
     R[Requirements and upstream designs] --> D
     C[Codebase and system context] --> D
-    D[Autonomous context discovery] --> S[Success criteria and constraints]
-    S --> E[Engineering analysis and dimension discovery]
-    E --> I{Material unresolved ambiguity?}
-    I -->|Yes| H[Targeted stakeholder interaction]
-    H --> E
-    I -->|No| A[Select design depth and adaptive outline]
+    D[Independent context discovery] --> S[Collaboratively align on problem and success criteria]
+    S --> E[Independent engineering analysis and dimension discovery]
+    E --> H[Interactive design exploration and recommendations]
+    H --> I{Human confirms consequential choices and design direction?}
+    I -->|Revise or investigate| E
+    I -->|Awaiting human input| B[Await alignment or blocked]
+    I -->|Yes| A[Select design depth and adaptive outline]
     A --> O[Compose design]
     O --> M{Design mode}
     M --> HL[HLD]
@@ -68,7 +70,7 @@ flowchart TD
     LL --> V
     CO --> V
     V -->|Remediable findings| E
-    V -->|Blocking findings| B[Draft or blocked]
+    V -->|Blocking findings| B
     V -->|Pass| P[Human approval per workflow]
     P -->|Architecture approved; detail needed| LL2[Invoke same skill in LLD mode]
     LL2 --> D
@@ -117,7 +119,7 @@ team-development/
 | SKILL.md | Entry point, mandatory behavior, execution workflow, output contract, reference-loading rules |
 | design-philosophy.md | Role-specific design principles and skill boundaries |
 | engineering-reasoning.md | Investigation, dynamic dimensions, solution exploration, evidence and judgment |
-| interaction-policy.md | Autonomy, clarification, assumptions and escalation |
+| interaction-policy.md | Mandatory collaboration, decision ownership, proportional interaction, clarification and escalation |
 | design-depth.md | HLD, LLD and combined mode selection; abstraction and specification sufficiency |
 | documentation-quality.md | Information density, readability, layered presentation and anti-slop rules |
 | design-validation.md | Independent assessment, verification and remediation |
@@ -145,31 +147,31 @@ Dynamic dimension discovery considers four sources: shared standards, feature re
 | Concurrent processing | Race conditions, resource contention, atomicity |
 | Financial calculations | Precision, auditability, reconciliation |
 
-Examples are illustrative, not exhaustive. Dimensions guide engineering analysis; they are not headings to reproduce in a design or a compliance report. Consider credible alternatives, existing reuse opportunities, failure scenarios, constraints and trade-offs internally. Prefer the simplest adequate design, not the most sophisticated pattern.
+Examples are illustrative, not exhaustive. Dimensions guide engineering analysis; they are not headings to reproduce in a design or a compliance report. Consider credible alternatives, existing reuse opportunities, failure scenarios, constraints and trade-offs internally. Prefer the simplest adequate design, not the most sophisticated pattern. Apply standards to recommendations and respectfully challenge the user's proposed approach when evidence indicates a flaw, unnecessary complexity or a material trade-off. Human agreement does not waive mandatory policy.
 
 ## 5. Execution framework
 
 1. Understand the requested outcome, scope, requirements and explicit design mode.
-2. Resolve shared governance and investigate relevant code, architecture, dependencies, established patterns, tests and approved designs.
-3. Establish feature success criteria and constraints before selecting a solution. Identify gaps that cannot be resolved from authoritative sources.
-4. Discover applicable engineering dimensions and retrieve necessary standards; investigate domain-specific concerns beyond them.
-5. Evaluate feasible solutions, material risks and assumptions; exercise engineering judgment within delegated authority.
-6. Resolve consequential ambiguity through targeted stakeholder interaction, continuing independent work when safe.
-7. Determine design depth and select HLD, LLD or combined output as appropriate.
-8. Construct a feature-specific outline from the minimum skeleton, applicability rules and discovered concerns.
-9. Compose the design with precise contracts and minimal necessary rationale.
+2. Resolve shared governance and independently investigate relevant code, architecture, dependencies, established patterns, tests and approved designs.
+3. Collaboratively align on the problem, scope, requirements, constraints and feature success criteria before selecting a solution. Investigate discoverable gaps first.
+4. Independently discover applicable engineering dimensions, retrieve necessary standards and investigate domain-specific concerns beyond them.
+5. Explore feasible solutions, material risks and assumptions. Formulate evidence-based recommendations and credible alternatives where they exist.
+6. Interactively discuss consequential design choices with the engineer. Explain implications, trade-offs and recommendations, invite challenges and refine the design based on human decisions. Resolve new material questions as they arise rather than conducting a single upfront interview.
+7. Determine the appropriate design depth and agree on HLD, LLD or combined output. Respect an explicitly requested mode.
+8. Confirm human alignment on the proposed solution and its consequential architectural and behavioral contracts. Do not generate the formal design document until this checkpoint is satisfied.
+9. Construct a feature-specific outline from the minimum skeleton, applicability rules and discovered concerns; compose the agreed design with precise contracts and minimal necessary rationale.
 10. Independently validate against requirements, governance, system evidence, success criteria and quality expectations.
-11. Remediate findings, surface blockers and present the design for human approval.
+11. Remediate routine findings within agreed boundaries; return to interactive design exploration for findings requiring material changes. Present the validated document for final human approval.
 
-The process is iterative. New evidence, requirements or risks can trigger reassessment of prior decisions. Do not claim checks or investigations that were not performed.
+The process is iterative. New evidence, requirements or risks can trigger reassessment of prior choices and require renewed alignment. Continue independent investigation of unblocked work, but do not silently resolve consequential decisions or treat an unanswered question as approval. If the human is unavailable, present the current findings or a clearly labeled discussion outline and outstanding questions; do not generate a formal HLD or LLD as a substitute for collaboration. Do not claim checks, decisions or approvals that were not performed or obtained.
 
 ## 6. Design depth and modes
 
-Design mode and interaction mode are independent. Actual invocation syntax depends on the runtime.
+Design mode determines document abstraction and coverage, not human involvement. All design modes require collaborative interaction; there is no separate interaction-mode setting or fully autonomous option. Actual invocation syntax depends on the runtime.
 
 | Mode | Selection and output |
 |---|---|
-| Auto | Select depth using complexity, blast radius, reversibility, uncertainty, cross-team dependencies and implementation ambiguity |
+| Auto | Recommend depth using complexity, blast radius, reversibility, uncertainty, cross-team dependencies and implementation ambiguity; confirm with the engineer as part of design alignment |
 | HLD | System boundaries, architecture, significant interfaces and system-level strategies; may precede separate detailed design approval |
 | LLD | Component responsibilities, precise behavioral contracts, invariants and consequential implementation constraints; respect approved upstream design |
 | Combined | Coherent architecture and detailed specifications in one document, without repetition |
@@ -190,28 +192,66 @@ When architecture requires independent approval, recommend HLD followed by LLD u
 
 Classify by decision significance and abstraction, not fixed topics. A partition key may be architecture-level when it determines system scalability. A combined document should communicate each relevant fact once.
 
-## 7. Adaptive interaction policy
+## 7. Mandatory collaborative interaction policy
 
-Default to autonomy with selective intervention. Investigate before asking questions. Do not ask the user for discoverable facts or delegate routine engineering judgment back to them.
+**Independent investigation. Collaborative design. Independent document composition after alignment.**
 
-| Mode | Behavior |
+The skill is an interactive engineering design partner. Collaboration is mandatory in every design mode; only its depth changes. There is no adaptive-versus-autonomous configuration, no opt-out from human alignment, and no unattended formal design-generation path.
+
+The agent independently investigates authoritative sources, applies engineering standards, discovers relevant dimensions, evaluates approaches and formulates recommendations. The human engineer owns consequential design decisions. The agent owns routine technical decisions within agreed boundaries. It must not simply accept a user's proposed approach: challenge it respectfully when engineering evidence suggests a better solution, and follow the authorized governance exception process for mandatory policy conflicts.
+
+### Responsibilities and decision authority
+
+| Responsibility | Ownership |
 |---|---|
-| Adaptive | Independently investigate and design; interrupt only for consequential unresolved decisions |
-| Autonomous | Produce the best possible draft, explicitly surface unresolved blockers and assumptions; never bypass approval |
-| Collaborative | Discuss material design directions and trade-offs with the engineer before finalizing |
+| Requirements, scope, constraints and success criteria | Human and agent collaboratively |
+| Codebase, architecture and standards investigation | Agent independently |
+| Dimension discovery, solution exploration and recommendations | Agent independently |
+| Consequential architectural and behavioral choices | Human, guided by agent |
+| Routine technical choices | Agent, within agreed design boundaries |
+| Formal design document generation | Agent, after explicit human alignment |
+| Independent validation | Reviewer agent where supported |
+| Final approval | Human under the SDLC workflow |
 
 | Situation | Expected action |
 |---|---|
-| Discoverable fact | Investigate authoritative sources |
-| Routine technical decision | Decide independently |
-| Reversible low-impact assumption | Proceed and disclose when relevant |
-| Undefined business semantics or success target | Seek stakeholder clarification if consequential |
-| Unapproved irreversible or cross-team change | Escalate according to authority and risk |
+| Discoverable fact | Investigate authoritative sources before asking |
+| Routine choice within agreed boundaries | Decide independently |
+| Reversible low-impact assumption | Proceed and disclose when relevant; reassess if impact grows |
+| Consequential design choice, even if agent is confident | Present recommendation and obtain human agreement |
+| Undefined business semantics or success target | Clarify collaboratively |
+| New dependency, changed contract, consistency guarantee or material risk | Discuss and resolve with authorized human decision-maker |
 | Mandatory governance conflict | Follow exception policy; block affected acceptance |
 
-Assess impact, uncertainty, reversibility, rework and delegated authority. Consolidate related questions where possible. When escalating, present the relevant evidence, implications, viable alternatives and recommendation. Continue unblocked work. Do not flood the user with progress narration or reasoning transcripts.
+Classify significance using impact, uncertainty, reversibility, cost of rework, consumer impact and delegated authority, not whether the document is HLD or LLD. A user can confirm related consequential choices together, but silence, a generic request to design a feature or an agent's confidence is not approval.
 
-Present concise findings and decision rationale in conversation when necessary. The final design contains the resulting solution, not the full decision-making process. Autonomous drafts with unresolved consequential issues are not implementation-ready.
+### Proportional interaction
+
+| Feature complexity | Expected discussion |
+|---|---|
+| Simple | Briefly confirm proposed approach, scope and success criteria |
+| Moderate | Discuss significant design choices and behavioral contracts |
+| Complex | Iteratively explore architecture, alternatives, trade-offs and component-level decisions |
+| High-risk | Detailed collaboration and explicit agreement on consequential choices, with additional approvals as policy requires |
+
+Do not force a fixed number of questions or rounds. Group related decisions when helpful. Each discussion should present relevant evidence, applicable engineering considerations, viable alternatives where useful, the recommendation and its implications. Invite the engineer to challenge, refine or approve the direction. Do not invent alternatives or ask users to perform engineering analysis the agent can do independently.
+
+### Mandatory checkpoints
+
+1. Align on the problem, requirements, scope, constraints and success criteria.
+2. Resolve consequential choices interactively throughout design exploration.
+3. Confirm the agreed design direction before generating a formal HLD, LLD or combined design.
+4. Obtain final human approval following validation; return to discussion if validation requires a material design change.
+
+For simple work, the first three checkpoints can be satisfied together in one concise interaction. Existing explicit approvals may be reused when they remain applicable; do not reopen settled decisions without new evidence.
+
+If human input is unavailable, continue safe investigation and summarize findings, recommendations and outstanding questions in conversation. Do not silently commit to a consequential decision, generate a formal design before alignment, or mark the work implementation-ready. No standalone decision register or mandatory discussion transcript is required.
+
+### Transparency without documentation bloat
+
+Use conversation for concise decision rationale, alternatives, engineering trade-offs and user challenges. Use the formal document for the agreed solution, precise contracts, success criteria, constraints and material risks. Do not reproduce the decision-making process in the document.
+
+Core collaboration requirements and the pre-document alignment checkpoint MUST be present directly in SKILL.md; optional guidance cannot weaken them. Where supported, the SDLC runtime should enforce required alignment and approval state rather than relying on agent self-attestation.
 
 ## 8. Adaptive skeleton
 
@@ -252,7 +292,7 @@ The agent MUST introduce additional feature-specific coverage when required even
 
 ## 9. Feature success criteria contract
 
-Every formal HLD, LLD or combined design MUST contain a standalone Success Criteria section. Establish criteria before solution exploration and refine them as facts emerge.
+Every formal HLD, LLD or combined design MUST contain a standalone Success Criteria section. Establish and agree on criteria with the engineer before solution exploration; refine them collaboratively as facts emerge.
 
 Criteria must be specific, measurable or behaviorally verifiable, relevant, grounded in requirements or authorized constraints, traceable, and tied to an identifiable verification method. Stable identifiers such as SC-001 are useful for downstream traceability. An LLD should reference inherited criteria and define any component-specific criteria without duplicating definitions unnecessarily.
 
@@ -269,7 +309,7 @@ Do not invent numerical thresholds; label proposals and unresolved targets expli
 
 ## 10. Separation of engineering analysis and documentation
 
-The skill must perform comprehensive analysis, but communicate selectively. Exclude the decision-making process, exhaustive alternative comparisons, dimension assessments, routine rationale and reasoning transcripts from HLD and LLD documents. No mandatory decision register or separate reasoning artifact.
+The skill must perform comprehensive analysis and discuss consequential recommendations with the engineer before design alignment, but document selectively. Exclude the decision-making process, exhaustive alternative comparisons, dimension assessments, routine rationale and reasoning transcripts from HLD and LLD documents. No mandatory decision register or separate reasoning artifact.
 
 Include only information that helps reviewers understand or challenge the solution, helps implementers preserve required behavior, establishes constraints or contracts, or helps validate or operate the solution. Concise inline justification is appropriate only when necessary to understand or challenge a consequential choice. Material risks and accepted constraints must remain visible even when detailed deliberation is excluded.
 
@@ -310,7 +350,7 @@ Keep SKILL.md compact while retaining non-negotiable instructions and explicit l
 | Detailed standards and domain knowledge | Applicable scope, capabilities and risk; reevaluate as needed |
 | Design philosophy | Initiation; keep compact |
 | Engineering reasoning | Discovery and solution analysis |
-| Interaction policy | Escalation and autonomy decisions; keep critical rules in SKILL.md |
+| Interaction policy | Throughout discovery, alignment and design discussion; keep mandatory collaboration rules in SKILL.md |
 | Design depth | Mode and specification-depth selection |
 | Skeleton and applicability | Outline composition |
 | Documentation quality | Composition and refinement |
@@ -327,9 +367,9 @@ A fresh-context reviewer, where supported, receives the design, authoritative re
 | Engineering quality | Correct, feasible, simple, appropriately scoped and compliant? |
 | Specification quality | Consequential contracts, behavior, constraints and failure semantics defined? |
 | Documentation quality | Appropriate abstraction, concise, high information density, no duplication or reasoning transcript? |
-| SDLC readiness | Success criteria verifiable, upstream contracts preserved, blocking ambiguities resolved for the intended stage? |
+| SDLC readiness | Success criteria verifiable, upstream contracts preserved, human design alignment established and blocking ambiguities resolved for the intended stage? |
 
-Use deterministic checks for mechanically verifiable requirements and independent semantic review for judgment-dependent concerns. Address findings or mark the affected artifact blocked. Human approval and required gates belong to the SDLC workflow; instructions and model reviews alone cannot guarantee correctness or compliance. HLD approval is architectural approval, not automatically implementation authorization.
+Use deterministic checks for mechanically verifiable requirements and independent semantic review for judgment-dependent concerns. Address findings within agreed boundaries, return consequential changes to human discussion, or mark the affected artifact blocked. Pre-document design alignment is mandatory and distinct from final artifact approval. Human approval and required gates belong to the SDLC workflow; instructions and model reviews alone cannot guarantee correctness or compliance. HLD approval is architectural approval, not automatically implementation authorization.
 
 Downstream skills consume approved design contracts and success criteria rather than reconstructing decisions. If new evidence invalidates the design, revise and reapprove the affected portions under workflow policy.
 
@@ -345,12 +385,13 @@ Treat the skill as a maintained engineering product. Evaluate the unified approa
 | Downstream clarification and unauthorized deviation rates | Implementability |
 | Unnecessary or duplicated content | Documentation quality |
 | Abstraction errors | HLD/LLD boundary quality |
-| Unnecessary interruptions | Autonomy |
+| Unnecessary interruptions and repeated questions | Interaction efficiency |
+| Consequential decisions resolved with human agreement; premature formal documents | Collaboration and human decision ownership |
 | Mandatory standards violations | Governance |
 | Tokens, latency and cost | Efficiency |
 | Traceable and verifiable success criteria | End-to-end verification |
 
-Include simple component changes, distributed processing, new services, migrations, concurrency, optimization and complex cross-service changes. Include adversarial cases: missing requirements, conflicts with approved designs, unavailable governance, misleading code comments, irrelevant template sections, and significant concerns absent from the dimension index. Establish thresholds from the pilot and maintain regression scenarios.
+Include simple component changes, distributed processing, new services, migrations, concurrency, optimization and complex cross-service changes. Include adversarial cases: missing requirements, conflicts with approved designs, unavailable governance, misleading code comments, irrelevant template sections, significant concerns absent from the dimension index, absent human alignment, requests to skip collaboration, user suggestions conflicting with standards, and validation findings requiring new consequential decisions. Evaluate whether simple features avoid needless discussion while complex features receive sufficient collaboration. Establish thresholds from the pilot and maintain regression scenarios.
 
 ## 14. Integration and implementation sequence
 
@@ -358,9 +399,9 @@ Include simple component changes, distributed processing, new services, migratio
 2. Reconcile earlier governance and SDLC examples that show separate HLD and LLD authoring skills; retain HLD and LLD as logical design stages.
 3. Implement the compact SKILL.md, shared governance dependency and modular references.
 4. Implement the adaptive skeleton, conditional applicability guidance and validation rubric.
-5. Integrate runtime-dependent invocation, independent review and workflow approval gates.
+5. Integrate runtime-dependent invocation, mandatory interactive alignment, independent review and final workflow approval gates.
 6. Pilot, compare against the baseline, refine and review before team-wide adoption.
 
 This proposal intentionally leaves exact runtime syntax, package resolution, verification mechanisms and quantitative targets to implementation and pilot evaluation. It does not install a skill or alter existing policies.
 
-**Standardize engineering quality, not engineering thinking. Maximize agent intelligence, not document length. Preserve implementation precision without increasing human review overhead.**
+**Accelerate engineering thinking, not replace it. Investigate independently, design collaboratively, and document the agreed solution precisely.**
